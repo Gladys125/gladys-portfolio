@@ -768,7 +768,7 @@
                 <!-- RIGHT SIDE — CONTACT FORM -->
                 <div class="contact-form-container">
 
-                    <form class="contact-form" action="https://formsubmit.co/edemhodeg@gmail.com" method="POST">
+                    <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/edemhodeg@gmail.com" method="POST">
 
                         <input type="hidden" name="_subject" value="New Portfolio Enquiry">
                         <input type="hidden" name="_template" value="table">
@@ -802,6 +802,18 @@
                         </button>
 
                     </form>
+
+                    <div class="form-popup" id="formPopup">
+                        <div class="popup-content">
+                            <span class="popup-icon">✓</span>
+                            <h3 id="popupTitle">Message sent successfully!</h3>
+                            <p id="popupMessage">
+                                Thank you for reaching out. Your message has been received.
+                                I'll get back to you as soon as possible.
+                            </p>
+                            <button type="button" id="closePopup">Close</button>
+                        </div>
+                    </div>
 
 
                     <!--<form class="contact-form">
@@ -923,6 +935,66 @@
             </div>
 
         </footer>
+
+
+
+        <script>
+            const contactForm = document.getElementById("contactForm");
+            const formPopup = document.getElementById("formPopup");
+            const popupTitle = document.getElementById("popupTitle");
+            const popupMessage = document.getElementById("popupMessage");
+            const closePopup = document.getElementById("closePopup");
+            const submitButton = contactForm.querySelector(".submit-button");
+
+            contactForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Sending...";
+
+                try {
+                    const formData = new FormData(contactForm);
+                    const formDetails = Object.fromEntries(formData.entries());
+
+                    const response = await fetch(contactForm.action, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify(formDetails)
+                    });
+
+                    const result = await response.json();
+
+                    if (String(result.success) === "true") {
+                        popupTitle.textContent = "Message sent successfully!";
+                        popupMessage.textContent =
+                            "Thank you for reaching out. Your message has been received. I'll get back to you as soon as possible.";
+
+                        contactForm.reset();
+                    } else {
+                        throw new Error(result.message || "Submission failed.");
+                    }
+
+                } catch (error) {
+                    popupTitle.textContent = "Message not sent";
+                    popupMessage.textContent =
+                        "Sorry, we couldn't send your message. Please try again later.";
+
+                } finally {
+                    formPopup.classList.add("show");
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Send Message";
+                }
+            });
+
+            closePopup.addEventListener("click", function () {
+                formPopup.classList.remove("show");
+            });
+        </script>
+
+
 
     </body>
 

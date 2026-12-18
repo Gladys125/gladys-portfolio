@@ -1826,3 +1826,80 @@ header {
     }
 
 }
+
+
+/* CONTACT FORM SUCCESS POPUP */
+.form-popup {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(23, 32, 51, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: popupFade 0.3s ease;
+}
+
+.popup-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #e8f3eb;
+    color: #287a45;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.popup-content h3 {
+    color: #172033;
+    margin-bottom: 12px;
+}
+
+.popup-content p {
+    color: #5f6675;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.popup-content button {
+    background: #8a6f3d;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.popup-content button:hover {
+    opacity: 0.9;
+}
+
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
